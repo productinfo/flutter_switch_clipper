@@ -27,11 +27,7 @@ SwitchClipper(
     child: const Icon(Icons.favorite, size: 200, color: Colors.redAccent),
     background: const Icon(Icons.favorite, size: 200, color: Colors.white),
     duration: const Duration(milliseconds: 800),
-    customClipperBuilder: (Animation<double> animation) => FillClipper(
-        animation: animation,
-        fillAlignment: _alignment,
-        fillOffset: 50,
-    ),
+    animationClip: FillClipper(fillAlignment: _alignment,fillOffset: 50),
 ),
 ```
 </details>
@@ -88,7 +84,7 @@ SwitchClipper(
     background: const Icon(Icons.accessibility_new_rounded, size: 200, color: Colors.white),
     curve: Curves.ease,
     duration: const Duration(milliseconds: 800),
-    customClipperBuilder: (Animation<double> animation) => CircleClipper(animation: animation),
+    animationClip: CircleClipper(),
 ),
 ```
 
@@ -111,7 +107,7 @@ SwitchClipper(
     background: const Icon(Icons.accessible_forward_outlined, size: 200, color: Colors.white),
     curve: Curves.ease,
     duration: const Duration(milliseconds: 800),
-    customClipperBuilder: (Animation<double> animation) => CircleClipper(animation: animation),
+    animationClip: CircleClipper(),
 ),
 ```
 
@@ -134,10 +130,7 @@ SwitchClipper(
     background: const Icon(Icons.accessible_forward_outlined, size: 200, color: Colors.white),
     curve: Curves.ease,
     duration: const Duration(milliseconds: 800),
-    customClipperBuilder: (Animation<double> animation) => ShutterClipper(
-        animation: animation,
-        activeAlignment: _alignment,
-    ),
+    animationClip: ShutterClipper(activeAlignment: _alignment),
 ),
 ```
 
@@ -158,8 +151,7 @@ SwitchClipper(
     background: const Icon(Icons.access_time_filled_rounded, size: 200, color: Colors.white),
     curve: Curves.ease,
     duration: const Duration(milliseconds: 2000),
-    customClipperBuilder: (Animation<double> animation) => WaveClipper(
-        animation: animation,
+    animationClip: WaveClipper(
         waveAlignment: _alignment == FillAlignment.left ? WaveAlignment.left : WaveAlignment.right,
     ),
 ),
@@ -200,9 +192,7 @@ SwitchClipper(
         ),
     ),
     duration: const Duration(milliseconds: 2000),
-    customClipperBuilder: (Animation<double> animation) => CameraClipper(
-        animation: animation,
-    ),
+    animationClip: CameraClipper(),
 ),
 ```
 
