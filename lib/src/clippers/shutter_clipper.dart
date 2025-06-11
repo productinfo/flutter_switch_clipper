@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_switch_clipper/src/helper/clipper_enum.dart';
+import '../helper/clipper_enum.dart';
 
 import 'animation_clipper.dart';
 
@@ -54,8 +54,7 @@ class ShutterClipper extends AnimationClip {
 
   /// 处理叶片尺寸
   double _handleFragmentSize(Size size) {
-    if (activeAlignment == FillAlignment.top ||
-        activeAlignment == FillAlignment.bottom) {
+    if (activeAlignment == FillAlignment.top || activeAlignment == FillAlignment.bottom) {
       return size.height / fragment;
     }
 

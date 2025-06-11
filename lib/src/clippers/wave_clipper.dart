@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_switch_clipper/src/helper/clipper_enum.dart';
+import '../helper/clipper_enum.dart';
 
 import 'animation_clipper.dart';
 
@@ -40,10 +40,8 @@ class WaveClipper extends AnimationClip {
 
     path.moveTo(0, -waveHeight);
     for (int i = 0; i < waveCount; i++) {
-      path.relativeQuadraticBezierTo(
-          waveWidth / 2, -waveHeight * 2, waveWidth, 0);
-      path.relativeQuadraticBezierTo(
-          waveWidth / 2, waveHeight * 2, waveWidth, 0);
+      path.relativeQuadraticBezierTo(waveWidth / 2, -waveHeight * 2, waveWidth, 0);
+      path.relativeQuadraticBezierTo(waveWidth / 2, waveHeight * 2, waveWidth, 0);
     }
     path.lineTo(waveWidth * waveCount * 2, h);
     path.lineTo(0, h);

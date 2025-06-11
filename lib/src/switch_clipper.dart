@@ -4,11 +4,11 @@ import 'clippers/animation_clipper.dart';
 import 'clippers/fill_clipper.dart';
 
 /// 动画执行状态回调
-typedef OnAnimationStatusChanged = Function(AnimationStatus animationStatus);
+typedef OnAnimationStatusChanged = void Function(AnimationStatus animationStatus);
 
-/// SwitchCipper
-class SwitchCipper extends StatefulWidget {
-  const SwitchCipper({
+/// SwitchClipper
+class SwitchClipper extends StatefulWidget {
+  const SwitchClipper({
     Key? key,
     required this.child,
     required this.background,
@@ -27,7 +27,7 @@ class SwitchCipper extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _SwitchCipperState createState() => _SwitchCipperState();
+  State<SwitchClipper> createState() => _SwitchClipperState();
 
   /// 上层Widget
   final Widget child;
@@ -86,8 +86,7 @@ class SwitchCipper extends StatefulWidget {
   final bool enableWhenAnimating;
 }
 
-class _SwitchCipperState extends State<SwitchCipper>
-    with SingleTickerProviderStateMixin {
+class _SwitchClipperState extends State<SwitchClipper> with SingleTickerProviderStateMixin {
   /// 动画控制器
   late AnimationController _controller;
 
@@ -98,7 +97,7 @@ class _SwitchCipperState extends State<SwitchCipper>
   }
 
   @override
-  void didUpdateWidget(covariant SwitchCipper oldWidget) {
+  void didUpdateWidget(covariant SwitchClipper oldWidget) {
     super.didUpdateWidget(oldWidget);
     _handleUpdate(oldWidget);
   }
@@ -126,7 +125,7 @@ class _SwitchCipperState extends State<SwitchCipper>
   }
 
   /// 处理外部更新
-  void _handleUpdate(covariant SwitchCipper oldWidget) {
+  void _handleUpdate(covariant SwitchClipper oldWidget) {
     if (widget.duration != oldWidget.duration) {
       _controller.duration = widget.duration;
     }
@@ -205,11 +204,9 @@ class _SwitchCipperState extends State<SwitchCipper>
         await _forward();
       }
     } else {
-      if (_controller.status == AnimationStatus.reverse ||
-          _controller.isDismissed) {
+      if (_controller.status == AnimationStatus.reverse || _controller.isDismissed) {
         await _forward();
-      } else if (_controller.status == AnimationStatus.forward ||
-          _controller.isCompleted) {
+      } else if (_controller.status == AnimationStatus.forward || _controller.isCompleted) {
         await _reverse();
       }
     }

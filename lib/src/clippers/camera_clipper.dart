@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_switch_clipper/src/helper/matrix4_transform.dart';
+import '../helper/matrix4_transform.dart';
 
 import 'animation_clipper.dart';
 
@@ -34,8 +34,7 @@ class CameraClipper extends AnimationClip {
     Path bladePath = Path();
 
     //起始点
-    final Offset start =
-        center.translate(-math.sqrt(3) / 2 * lensAperture, lensAperture / 2);
+    final Offset start = center.translate(-math.sqrt(3) / 2 * lensAperture, lensAperture / 2);
     bladePath.moveTo(start.dx, start.dy);
 
     //顶点
@@ -56,16 +55,13 @@ class CameraClipper extends AnimationClip {
 
     //循环联合路径
     for (int i = 1; i <= 5; i++) {
-      final Matrix4 rM =
-          Matrix4Transform().rotateDegrees(i * 60, origin: center).matrix4;
-      path = Path.combine(
-          PathOperation.union, path, bladePath.transform(rM.storage));
+      final Matrix4 rM = Matrix4Transform().rotateDegrees(i * 60, origin: center).matrix4;
+      path = Path.combine(PathOperation.union, path, bladePath.transform(rM.storage));
     }
 
     //镜头旋转
-    final Matrix4 roate = Matrix4Transform()
-        .rotateDegrees(lensAngle * animation.value, origin: center)
-        .matrix4;
+    final Matrix4 roate =
+        Matrix4Transform().rotateDegrees(lensAngle * animation.value, origin: center).matrix4;
     return path.transform(roate.storage);
   }
 
@@ -73,8 +69,7 @@ class CameraClipper extends AnimationClip {
   double _getDiagonal(Size size) {
     if (size != _size) {
       _size = size;
-      _diagonal =
-          math.sqrt(size.width * size.width + size.height * size.height);
+      _diagonal = math.sqrt(size.width * size.width + size.height * size.height);
     }
 
     return _diagonal;

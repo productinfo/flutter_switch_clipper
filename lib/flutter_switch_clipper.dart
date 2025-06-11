@@ -1,5 +1,3 @@
-library flutter_switch_clipper;
-
 export 'src/clippers/camera_clipper.dart';
 export 'src/clippers/circle_clipper.dart';
 export 'src/clippers/fill_clipper.dart';
