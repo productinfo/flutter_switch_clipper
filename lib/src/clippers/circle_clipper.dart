@@ -29,8 +29,7 @@ class CircleClipper extends AnimationClip {
   double _getDiagonal(Size size) {
     if (size != _size) {
       _size = size;
-      _diagonal =
-          math.sqrt(size.width * size.width + size.height * size.height);
+      _diagonal = math.sqrt(size.width * size.width + size.height * size.height);
     }
 
     return _diagonal;

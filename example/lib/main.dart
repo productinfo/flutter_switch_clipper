@@ -65,9 +65,11 @@ class _MyAppState extends State<MyApp> {
                 SwitchClipper(
                   child: ColoredBox(
                     color: Colors.blueGrey[200] ?? Colors.blueGrey,
-                    child: const Icon(Icons.accessibility_new_rounded, size: 200, color: Colors.white),
+                    child: const Icon(Icons.accessibility_new_rounded,
+                        size: 200, color: Colors.white),
                   ),
-                  background: const Icon(Icons.accessible_forward_outlined, size: 200, color: Colors.white),
+                  background: const Icon(Icons.accessible_forward_outlined,
+                      size: 200, color: Colors.white),
                   curve: Curves.ease,
                   duration: const Duration(milliseconds: 800),
                   animationClip: ShutterClipper(),
@@ -75,8 +77,10 @@ class _MyAppState extends State<MyApp> {
 
                 /// 使用CircleClipper切换图标颜色
                 SwitchClipper(
-                  child: const Icon(Icons.accessibility_new_rounded, size: 200, color: Colors.blueAccent),
-                  background: const Icon(Icons.accessibility_new_rounded, size: 200, color: Colors.white),
+                  child: const Icon(Icons.accessibility_new_rounded,
+                      size: 200, color: Colors.blueAccent),
+                  background: const Icon(Icons.accessibility_new_rounded,
+                      size: 200, color: Colors.white),
                   curve: Curves.ease,
                   duration: const Duration(milliseconds: 800),
                   animationClip: CircleClipper(),
@@ -86,9 +90,11 @@ class _MyAppState extends State<MyApp> {
                 SwitchClipper(
                   child: ColoredBox(
                     color: Colors.blueGrey[200] ?? Colors.blueGrey,
-                    child: const Icon(Icons.accessibility_new_rounded, size: 200, color: Colors.white),
+                    child: const Icon(Icons.accessibility_new_rounded,
+                        size: 200, color: Colors.white),
                   ),
-                  background: const Icon(Icons.accessible_forward_outlined, size: 200, color: Colors.white),
+                  background: const Icon(Icons.accessible_forward_outlined,
+                      size: 200, color: Colors.white),
                   curve: Curves.ease,
                   duration: const Duration(milliseconds: 800),
                   animationClip: CircleClipper(),
@@ -96,9 +102,11 @@ class _MyAppState extends State<MyApp> {
 
                 /// 使用WaveClipper切换图标颜色
                 SwitchClipper(
-                  child: const Icon(Icons.access_time_filled_rounded, size: 200, color: Colors.blue),
+                  child: const Icon(Icons.access_time_filled_rounded,
+                      size: 200, color: Colors.blue),
                   // child: Container(width: 200, height: 200, color: Colors.blue),
-                  background: const Icon(Icons.access_time_filled_rounded, size: 200, color: Colors.white),
+                  background: const Icon(Icons.access_time_filled_rounded,
+                      size: 200, color: Colors.white),
                   curve: Curves.ease,
                   duration: const Duration(milliseconds: 2000),
                   animationClip: WaveClipper(),
@@ -117,7 +125,10 @@ class _MyAppState extends State<MyApp> {
                     ),
                     child: const Text(
                       'Camera',
-                      style: TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 40,
+                          fontWeight: FontWeight.bold),
                     ),
                   ),
                   // background: const Icon(Icons.access_time_filled_rounded, size: 200, color: Colors.white),
