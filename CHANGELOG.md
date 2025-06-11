@@ -1,3 +1,7 @@
+## 0.0.7
+* Update README.md
+* Fix typos
+
 ## 0.0.6
 
 * Optimize clipper objects
